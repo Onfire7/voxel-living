@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voxel Living</title>
+<style>
+  :root { color-scheme: light dark; --bg: light-dark(#f4f1ea, #211f24); --fg: light-dark(#2f2a33, #f1ece4); --line: light-dark(#d8d1c4, #46414c); --hot: light-dark(#a8432f, #f0a08e); }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 1240px; margin: auto; display: grid; grid-template-columns: minmax(0, 620px) minmax(260px, 1fr); gap: 32px; align-items: start; }
+  h1 { font-size: 24px; margin: 0 0 16px; }
+  #room svg { display: block; width: 100%; height: auto; }
+  fieldset { border: 0; border-top: 1px solid var(--line); margin: 16px 0 0; padding: 14px 0 0; display: grid; gap: 10px; }
+  label { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+  label.check { justify-content: start; }
+  input[type=text], select, textarea { font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 4px; padding: 5px 8px; width: 62%; }
+  select option { background: var(--bg); }
+  textarea { width: 100%; min-height: 104px; resize: vertical; }
+  button { font: inherit; color: var(--bg); background: var(--fg); border: 0; border-radius: 4px; padding: 7px 14px; cursor: pointer; }
+  button.plain { color: inherit; background: none; border: 1px solid var(--line); }
+  :focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  #more { max-width: 1240px; margin: 32px auto 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+  #more button { padding: 0; background: none; border-radius: 0; }
+  #more svg { display: block; width: 100%; height: auto; }
+  @media (max-width: 800px) { body { padding: 16px; } main { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+</style>
+<main>
+  <div id="room"></div>
+  <form>
+    <h1>Voxel Living</h1>
+    <label>Seed <input type="text" id="seed" value="Sunday afternoon"></label>
+    <div class="row" style="margin-top:12px"><button type="button" id="shuffle">Shuffle</button><button type="button" id="save" class="plain">Download SVG</button></div>
+    <fieldset>
+      <label for="people">Avatar seeds, one per line</label>
+      <textarea id="people">Felix
+Aneka
+Jocelyn
+Sawyer
+Zoe</textarea>
+      <span id="count" role="status"></span>
+      <label class="check"><input type="checkbox" id="outline"> Outline the safe places</label>
+      <label class="check"><input type="checkbox" id="animation"> Animate</label>
+    </fieldset>
+    <fieldset id="variants"></fieldset>
+  </form>
+</main>
+<div id="more"></div>
+<script type="module">/*BUNDLE*/</script>
+</html>
