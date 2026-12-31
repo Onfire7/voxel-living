@@ -1,0 +1,20 @@
+[package]
+name = "voxel-living"
+version = "0.1.0"
+edition = "2021"
+description = "A DiceBear style that generates voxel living rooms with places for Voxel Art avatars."
+repository = "https://github.com/Onfire7/voxel-living"
+license = "CC0-1.0"
+readme = "README.md"
+include = ["/ports/rust/lib.rs", "/dist/voxel-living.json", "/README.md", "/LICENSE"]
+autotests = false
+
+[lib]
+path = "ports/rust/lib.rs"
+
+[dev-dependencies]
+serde_json = "1"
+
+[[test]]
+name = "fixtures"
+path = "test/ports/fixtures.rs"

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "voxel-living"
+version = "0.1.0"
+description = "A DiceBear style that generates voxel living rooms with places for Voxel Art avatars."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "CC0-1.0"
+license-files = ["LICENSE"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["ports/python/voxel_living"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"dist/voxel-living.json" = "voxel_living/definition.json"
+
+[tool.hatch.build.targets.sdist]
+include = ["ports/python", "dist/voxel-living.json", "README.md", "LICENSE"]

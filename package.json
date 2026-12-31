@@ -10,8 +10,9 @@
     "./definition.json": "./dist/voxel-living.json"
   },
   "scripts": {
-    "build": "node src/build.mjs && NO_UPDATE_NOTIFIER=1 dicebear optimize dist/voxel-living.json -o dist/voxel-living.json && node src/demo.mjs",
-    "test": "node --test test/*.test.mjs"
+    "build": "node src/build.mjs && NO_UPDATE_NOTIFIER=1 dicebear optimize dist/voxel-living.json -o dist/voxel-living.json && node src/demo.mjs && node src/dart.mjs",
+    "test": "node --test test/*.test.mjs",
+    "fixtures": "node test/make-fixtures.mjs"
   },
   "devDependencies": {
     "@dicebear/core": "^11.2.1",

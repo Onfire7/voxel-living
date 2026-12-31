@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageId>VoxelLiving</PackageId>
+    <Version>0.1.0</Version>
+    <Description>A DiceBear style that generates voxel living rooms with places for Voxel Art avatars.</Description>
+    <PackageLicenseExpression>CC0-1.0</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/Onfire7/voxel-living</RepositoryUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../dist/voxel-living.json" LogicalName="voxel-living.json" />
+  </ItemGroup>
+</Project>

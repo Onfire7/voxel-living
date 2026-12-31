@@ -1,0 +1,7 @@
+name: voxel_living
+version: 0.1.0
+description: A DiceBear style that generates voxel living rooms with places for Voxel Art avatars.
+repository: https://github.com/Onfire7/voxel-living
+publish_to: none
+environment:
+  sdk: ^3.0.0

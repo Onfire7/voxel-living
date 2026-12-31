@@ -51,3 +51,20 @@ test('avatars fill slots, null skips one, the rest overflows', () => {
   assert.deepEqual(result.overflow, avatars.slice(3));
   assert.throws(() => placeAvatars(svg, ['not an svg']), TypeError);
 });
+
+const { cases, invalid } = JSON.parse(readFileSync(new URL('./fixtures.json', import.meta.url)));
+for (const { name, room: svg, avatars, slots, svg: expected, overflow } of cases) {
+  test(`fixture: ${name}`, () => {
+    assert.deepEqual(getSlots(svg), slots);
+    assert.deepEqual(placeAvatars(svg, avatars), { svg: expected, overflow });
+  });
+}
+
+test('invalid avatars are rejected', () => {
+  for (const avatar of invalid) assert.throws(() => placeAvatars(cases[0].room, [avatar]), TypeError);
+});
+
+test('the Dart copy of the definition is current', () => {
+  const dart = readFileSync(new URL('../lib/src/definition.dart', import.meta.url), 'utf8');
+  assert.deepEqual(JSON.parse(dart.split("r'''")[1].split("'''")[0]), definition);
+});

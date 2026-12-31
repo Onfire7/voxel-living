@@ -1,0 +1,14 @@
+{
+    "name": "onfire7/voxel-living",
+    "description": "A DiceBear style that generates voxel living rooms with places for Voxel Art avatars.",
+    "type": "library",
+    "license": "CC0-1.0",
+    "require": {
+        "php": ">=8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "VoxelLiving\\": "ports/php/"
+        }
+    }
+}
