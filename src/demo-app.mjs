@@ -12,7 +12,7 @@ for (const [name, { variants }] of Object.entries(definition.components)) {
   if (!variants || name.startsWith('pillow')) continue;
   const label = document.createElement('label');
   const select = document.createElement('select');
-  select.append(new Option('from seed', ''), ...Object.keys(variants).map((v) => new Option(v.replace(/([A-Z])/g, ' $1').toLowerCase(), v)));
+  select.append(new Option(name === 'room' ? 'fits everyone' : 'from seed', ''), ...Object.keys(variants).map((v) => new Option(v.replace(/([A-Z])/g, ' $1').toLowerCase(), v)));
   select.onchange = () => { picks[name] = select.value; draw(); };
   label.append(name.replace(/([A-Z])/g, ' $1').toLowerCase(), select);
   $('variants').append(label);
@@ -21,9 +21,14 @@ for (const [name, { variants }] of Object.entries(definition.components)) {
 const seeds = () => $('people').value.split('\n').map((s) => s.trim()).filter(Boolean);
 function render(seed, options = {}) {
   const animation = $('animation').checked;
-  const empty = new Avatar(room, { seed, animation, ...options }).toString();
   const avatars = seeds().map((s) => new Avatar(people, { seed: s, backgroundColor: [], animation }).toString());
-  return { ...placeAvatars(empty, avatars), slots: getSlots(empty) };
+  let result;
+  for (const roomVariant of options.roomVariant ? [options.roomVariant] : ['small', 'medium', 'large']) {
+    const empty = new Avatar(room, { seed, animation, ...options, roomVariant }).toString();
+    result = { ...placeAvatars(empty, avatars), slots: getSlots(empty) };
+    if (!result.overflow.length) break;
+  }
+  return result;
 }
 
 function draw() {
@@ -36,7 +41,7 @@ function draw() {
   $('count').textContent = `${slots.length} safe places here` + (overflow.length ? `, ${overflow.length} left out` : '');
   if ($('outline').checked) {
     $('room').firstElementChild.insertAdjacentHTML('beforeend', slots.map((s) =>
-      `<rect x="${s.x + 14}" y="${s.y + 6}" width="${s.width - 24}" height="${s.height - 8}" fill="none" stroke="${s.kind === 'seat' ? '#e6217a' : '#1667d9'}" stroke-width="1.5" stroke-dasharray="4 3"/>`).join(''));
+      `<rect x="${s.x + s.width * 0.14}" y="${s.y + s.height * 0.06}" width="${s.width * 0.76}" height="${s.height * 0.92}" fill="none" stroke="${s.kind === 'seat' ? '#e6217a' : '#1667d9'}" stroke-width="1.5" stroke-dasharray="4 3"/>`).join(''));
   }
 }
 

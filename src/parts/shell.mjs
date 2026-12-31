@@ -81,8 +81,9 @@ export const wallTrim = [
 
 // Floor space: X runs along the back wall, T comes towards the viewer.
 const FLOOR_SPACE = `matrix(1 0 -1 .8 0 ${FLOOR})`;
-const X0 = CORNER, X1 = 470, DEPTH = 151;
-const base = () => poly('@floor', [CORNER, 200], [320, 200], [320, 320], [-106, 320]);
+// Reaches past the small room, because larger rooms show more floor.
+const X0 = CORNER, X1 = 526, DEPTH = 206;
+const base = () => poly('@floor', [CORNER, 200], [320, 200], [320, 365], [-162, 365]);
 const onFloor = (...children) => [base(), g({ transform: FLOOR_SPACE }, ...children)];
 const span = (from, to, step) => { const r = []; for (let v = from; v < to; v += step) r.push(v); return r; };
 

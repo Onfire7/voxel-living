@@ -105,11 +105,16 @@ export const AVATAR_SCALE = 0.8;
  * maps a 128 x 128 Voxel Art canvas into the room, so an avatar put inside the
  * group stands in the right place and on the right layer.
  * `cx` is where the body is centered and `feet` the line the shoes touch.
+ * Markers must not sit inside a transformed group, because the helpers read only
+ * their own transform. Rooms drawn at another `zoom` pass it here instead.
  */
-export const slot = (kind, cx, feet) => g({
-  class: `slot-${kind}`,
-  transform: `translate(${n(cx - 62 * AVATAR_SCALE)} ${n(feet - 124.4 * AVATAR_SCALE)})scale(${AVATAR_SCALE})`,
-});
+export const slot = (kind, cx, feet, zoom = 1) => {
+  const scale = AVATAR_SCALE * zoom;
+  return g({
+    class: `slot-${kind}`,
+    transform: `translate(${n(cx * zoom - 62 * scale)} ${n(feet * zoom - 124.4 * scale)})scale(${n(scale)})`,
+  });
+};
 
 export const component = (variants, { width = SIZE, height = SIZE, ...rest } = {}) => ({
   width, height, ...rest,

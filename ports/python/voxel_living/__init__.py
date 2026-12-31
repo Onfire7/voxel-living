@@ -42,7 +42,10 @@ def definition() -> dict[str, Any]:
 
 
 def get_slots(room_svg: str) -> list[Slot]:
-    """Free places in a room: seats first, then standing places, each from left to right."""
+    """Free places in a room: seats first, then standing places.
+
+    Each kind goes row by row from the back, and from left to right.
+    """
     return [slot for _, slot in _markers(room_svg)]
 
 
@@ -64,7 +67,7 @@ def _markers(room_svg: str) -> list[tuple[int, Slot]]:
         kind = _KINDS.get(_attribute(match[0], "class"))
         if kind:
             markers.append((match.end(), _slot(kind, _attribute(match[0], "transform") or "")))
-    return sorted(markers, key=lambda marker: (marker[1].kind, marker[1].x))
+    return sorted(markers, key=lambda marker: (marker[1].kind, marker[1].y, marker[1].x))
 
 
 def _attribute(tag: str, name: str) -> str | None:

@@ -19,7 +19,8 @@ typedef Placement = ({String svg, List<String> overflow});
 
 typedef _Marker = ({int end, Slot slot});
 
-/// Free places in a room: seats first, then standing places, each from left to right.
+/// Free places in a room: seats first, then standing places. Each kind goes row by
+/// row from the back, and from left to right.
 List<Slot> getSlots(String roomSvg) => [for (final marker in _markers(roomSvg)) marker.slot];
 
 /// Puts avatars into a room. They fill the slots in the order of [getSlots];
@@ -57,6 +58,8 @@ List<_Marker> _markers(String roomSvg) {
     ..sort((a, b) {
       final byKind = a.slot.kind.index.compareTo(b.slot.kind.index);
       if (byKind != 0) return byKind;
+      final byY = a.slot.y.compareTo(b.slot.y);
+      if (byY != 0) return byY;
       final byX = a.slot.x.compareTo(b.slot.x);
       return byX != 0 ? byX : a.end.compareTo(b.end);
     });

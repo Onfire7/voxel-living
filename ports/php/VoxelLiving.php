@@ -18,7 +18,8 @@ final class VoxelLiving
     }
 
     /**
-     * Free places in a room: seats first, then standing places, each from left to right.
+     * Free places in a room: seats first, then standing places. Each kind goes row by
+     * row from the back, and from left to right.
      *
      * @return list<Slot>
      */
@@ -68,9 +69,15 @@ final class VoxelLiving
                 $markers[] = ['end' => $start + strlen($tag), 'slot' => $slot];
             }
         }
-        usort($markers, static fn ($a, $b) => [$a['slot']->kind, $a['slot']->x] <=> [$b['slot']->kind, $b['slot']->x]);
+        usort($markers, static fn ($a, $b) => self::order($a['slot']) <=> self::order($b['slot']));
 
         return $markers;
+    }
+
+    /** @return array{string, float, float} */
+    private static function order(Slot $slot): array
+    {
+        return [$slot->kind, $slot->y, $slot->x];
     }
 
     private static function attribute(string $tag, string $name): ?string

@@ -21,11 +21,11 @@ function placement(transform = '') {
 const markers = (roomSvg) => [...roomSvg.matchAll(/<g\s[^>]*\/>/g)].flatMap(({ 0: tag, index }) => {
   const kind = { 'slot-seat': 'seat', 'slot-stand': 'stand' }[attribute(tag, 'class')];
   return kind ? [{ start: index, end: index + tag.length, slot: { kind, ...placement(attribute(tag, 'transform')) } }] : [];
-}).sort((a, b) => a.slot.kind.localeCompare(b.slot.kind) || a.slot.x - b.slot.x);
+}).sort((a, b) => a.slot.kind.localeCompare(b.slot.kind) || a.slot.y - b.slot.y || a.slot.x - b.slot.x);
 
 /**
- * Free places in a rendered room: seats first, then standing places, each from
- * left to right. `x`, `y`, `width` and `height` are the box for the avatar's
+ * Free places in a rendered room: seats first, then standing places. Each kind
+ * goes row by row from the back, and from left to right. `x`, `y`, `width` and `height` are the box for the avatar's
  * whole canvas in the room's 320 x 320 units. It may reach past the edge.
  */
 export const getSlots = (roomSvg) => markers(roomSvg).map(({ slot }) => slot);

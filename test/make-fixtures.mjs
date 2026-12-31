@@ -6,7 +6,7 @@ import { getSlots, placeAvatars } from '../src/index.mjs';
 
 const room = new Style(JSON.parse(readFileSync(new URL('../dist/voxel-living.json', import.meta.url))));
 const people = new Style(voxelArt);
-const render = (seed) => new Avatar(room, { seed }).toString();
+const render = (seed, options) => new Avatar(room, { seed, ...options }).toString();
 const person = (seed) => new Avatar(people, { seed, backgroundColor: [] }).toString();
 
 const seat = (x, y = 5) => `<g class="slot-seat" transform="matrix(.8 0 0 .8 ${x} ${y})"/>`;
@@ -16,6 +16,8 @@ const wrap = (content) => `<svg viewBox="0 0 320 320">${content}</svg>`;
 
 const inputs = {
   'real room': [render('Sunday'), ['Felix', 'Aneka', 'Zoe'].map(person)],
+  'large room, partly filled': [render('Sunday', { roomVariant: 'large' }), ['a', 'b', null, 'c', 'd', 'e', 'f', 'g'].map((id) => id && avatar(id))],
+  'rows go from back to front': [wrap(seat(5, 90) + seat(200, 10) + seat(100, 10) + seat(1, 40)), ['a', 'b', 'c', 'd'].map(avatar)],
   'no slots': [wrap('<g/><g class="x"/>'), [avatar('a'), null]],
   'seats come first, then left to right': [wrap(stand(200) + seat(90) + stand(-7.6) + seat(39.4)), ['a', 'b', 'c', 'd'].map(avatar)],
   'null leaves a slot empty': [wrap(seat(1) + seat(2) + seat(3)), [null, avatar('b')]],

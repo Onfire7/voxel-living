@@ -37,7 +37,10 @@ public static class Room
     /// <summary>The style definition as raw JSON, for <c>DiceBear.Style.Parse</c>.</summary>
     public static string Definition => LazyDefinition.Value;
 
-    /// <summary>Free places in a room: seats first, then standing places, each from left to right.</summary>
+    /// <summary>
+    /// Free places in a room: seats first, then standing places. Each kind goes row by row from the
+    /// back, and from left to right.
+    /// </summary>
     public static IReadOnlyList<Slot> GetSlots(string roomSvg) => Markers(roomSvg).ConvertAll(marker => marker.Slot);
 
     /// <summary>
@@ -82,7 +85,7 @@ public static class Room
                 markers.Add(new Marker(match.Index + match.Length, slot));
             }
         }
-        return markers.OrderBy(marker => marker.Slot.Kind).ThenBy(marker => marker.Slot.X).ToList();
+        return markers.OrderBy(marker => marker.Slot.Kind).ThenBy(marker => marker.Slot.Y).ThenBy(marker => marker.Slot.X).ToList();
     }
 
     private static string? Attribute(string tag, string name)

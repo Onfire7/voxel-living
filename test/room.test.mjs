@@ -20,7 +20,8 @@ test('the same seed gives the same room, other seeds give others', () => {
 test('every variant renders', () => {
   for (const [name, { variants = {} }] of Object.entries(definition.components)) {
     for (const variant of Object.keys(variants)) {
-      const svg = render({ seed: 'x', couchVariant: 'classic', windowProbability: 100, [`${name}Variant`]: variant, [`${name}Probability`]: 100 });
+      const roomVariant = { sectionalCouch: 'medium', longCouch: 'large', guestSeat1: 'large' }[name] ?? 'small';
+      const svg = render({ seed: 'x', roomVariant, couchVariant: 'classic', windowProbability: 100, [`${name}Variant`]: variant, [`${name}Probability`]: 100 });
       assert.match(svg, new RegExp(`id="${name}-${variant}-`), `${name}/${variant}`);
       assert.doesNotMatch(svg, /NaN|undefined/, `${name}/${variant}`);
     }
@@ -33,6 +34,15 @@ test('every couch has its seats, far enough apart', () => {
     const seats = getSlots(render({ seed: 'x', couchVariant })).filter((s) => s.kind === 'seat');
     assert.equal(seats.length, expected[couchVariant] ?? 3, couchVariant);
     seats.slice(1).forEach((s, i) => assert.ok(s.x - seats[i].x >= 58, couchVariant));
+  }
+});
+
+test('larger rooms have a fixed number of places and seeds never pick them', () => {
+  const count = (roomVariant, seed) => getSlots(render({ seed, ...(roomVariant && { roomVariant }) })).length;
+  for (let i = 0; i < 50; i++) {
+    assert.equal(count('medium', `s${i}`), 10);
+    assert.equal(count('large', `s${i}`), 16);
+    assert.ok(count(null, `s${i}`) <= 5);
   }
 });
 

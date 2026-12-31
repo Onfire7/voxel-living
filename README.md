@@ -210,9 +210,31 @@ Console.Write(Room.PlaceAvatars(room.ToSvg(), avatars).Svg);
 
 ## Safe places
 
-A room has 2 or 3 seats, depending on the couch, and 1 or 2 standing places. The right standing place is there only when no pet, pouf or other item is on that spot.
+| `roomVariant` | Places | |
+| --- | --- | --- |
+| `small` (default) | 3 to 5 | 2 or 3 seats, depending on the couch, and 1 or 2 standing places. The right one is there only when no pet, pouf or other item is on that spot. |
+| `medium` | 10 | 5 on an L-shaped couch, 5 in front of it |
+| `large` | 16 | 6 on a long L-shaped couch, 5 in front of it, 5 standing behind it |
 
-- `getSlots(room)` lists them as `{ kind, x, y, width, height }`, seats first, each kind from left to right. The box is for the avatar's whole canvas, in the room's 320 x 320 units. Use it to place avatars in your own layer. A box may reach past the edge of the room.
+A seed never picks a larger room by itself. To get the smallest room that fits everyone, try the sizes until `overflow` is empty:
+
+```js
+const style = new Style(voxelLiving);
+
+function gather(seed, avatars) {
+  let result;
+  for (const roomVariant of ['small', 'medium', 'large']) {
+    const room = new Avatar(style, { seed, roomVariant }).toString();
+    result = placeAvatars(room, avatars);
+    if (!result.overflow.length) break;
+  }
+  return result.svg;
+}
+```
+
+![A large room with 16 avatars](dist/preview-large.png)
+
+- `getSlots(room)` lists them as `{ kind, x, y, width, height }`, seats first. Each kind goes row by row from the back, and from left to right. The box is for the avatar's whole canvas, in the room's 320 x 320 units. Use it to place avatars in your own layer. In a `large` room, prefer `placeAvatars`, because some avatars stand behind the couch. A box may reach past the edge of the room.
 - `placeAvatars(room, avatars)` puts avatars into the SVG, in the same order. `null` leaves a place empty. Avatars that found no place come back in `overflow`.
 
 The other languages have the same two functions, named the way each language does it (`get_slots`, `GetSlots`).
@@ -235,8 +257,10 @@ The definition is generated. Edit `src/parts/`, then run `npm run build` and `np
 | `src/parts/shell.mjs` | Wallpapers, floors, rugs |
 | `src/parts/wall.mjs` | Windows and their views, art, shelves |
 | `src/parts/couch.mjs` | Couches, seats, pillows |
+| `src/parts/lounge.mjs` | L-shaped couches and front row seats of the larger rooms |
+| `src/rooms.mjs` | Room sizes, layer order, positions |
 | `src/parts/props.mjs` | Plants, side pieces, tables, floor items |
-| `src/build.mjs` | Colors, layer order, metadata |
+| `src/build.mjs` | Colors and metadata |
 | `src/index.mjs` | The JavaScript helper, which the ports follow |
 | `ports/`, `lib/`, `voxelliving.go` | The helper in the other languages |
 

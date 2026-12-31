@@ -43,7 +43,8 @@ impl fmt::Display for InvalidAvatar {
 
 impl std::error::Error for InvalidAvatar {}
 
-/// Free places in a room: seats first, then standing places, each from left to right.
+/// Free places in a room: seats first, then standing places. Each kind goes
+/// row by row from the back, and from left to right.
 pub fn get_slots(room_svg: &str) -> Vec<Slot> {
     markers(room_svg).into_iter().map(|(_, slot)| slot).collect()
 }
@@ -94,7 +95,7 @@ fn markers(room_svg: &str) -> Vec<(usize, Slot)> {
         let slot = slot(kind, attribute(tag, "transform").unwrap_or(""));
         markers.push((start + tag.len(), slot));
     }
-    markers.sort_by(|(_, a), (_, b)| a.kind.cmp(&b.kind).then(a.x.total_cmp(&b.x)));
+    markers.sort_by(|(_, a), (_, b)| a.kind.cmp(&b.kind).then(a.y.total_cmp(&b.y)).then(a.x.total_cmp(&b.x)));
     markers
 }
 

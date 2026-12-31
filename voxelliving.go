@@ -60,7 +60,7 @@ type marker struct {
 }
 
 // GetSlots returns the free places in a room: seats first, then standing
-// places, each from left to right.
+// places. Each kind goes row by row from the back, and from left to right.
 func GetSlots(roomSVG string) []Slot {
 	found := markers(roomSVG)
 	slots := make([]Slot, len(found))
@@ -124,6 +124,9 @@ func markers(roomSVG string) []marker {
 		a, b := found[i].slot, found[j].slot
 		if a.Kind != b.Kind {
 			return a.Kind < b.Kind
+		}
+		if a.Y != b.Y {
+			return a.Y < b.Y
 		}
 		return a.X < b.X
 	})

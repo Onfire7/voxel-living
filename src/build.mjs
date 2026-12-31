@@ -1,10 +1,12 @@
 // Writes the DiceBear style definition to dist/voxel-living.json.
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { SIZE, use } from './voxel.mjs';
-import { wallpaper, wallTrim, floor, rugs } from './parts/shell.mjs';
+import { wallpaper, floor, rugs } from './parts/shell.mjs';
 import { view, windows, art, shelf } from './parts/wall.mjs';
 import { couch, pillowLeft, pillowRight } from './parts/couch.mjs';
-import { plant, side, table, tableTop, floorItem, standLeft } from './parts/props.mjs';
+import { plant, side, table, tableTop, floorItem } from './parts/props.mjs';
+import { sectionalCouch, longCouch, guestSeat } from './parts/lounge.mjs';
+import { room } from './rooms.mjs';
 
 export const definition = {
   $schema: 'https://cdn.hopjs.net/npm/@dicebear/schema@3.2.0/dist/definition.min.json',
@@ -27,13 +29,13 @@ export const definition = {
   },
   canvas: {
     width: SIZE, height: SIZE,
-    elements: [
-      use('wallpaper'), ...wallTrim, use('window'), use('art'), use('shelf'),
-      use('floor'), use('rug'), use('plant'), use('couch'), use('side'),
-      use('table'), use('tableTop'), use('floorItem'), standLeft(),
-    ],
+    elements: [use('room')],
   },
-  components: { wallpaper, floor, rug: rugs, view, window: windows, art, shelf, plant, couch, pillowLeft, pillowRight, side, table, tableTop, floorItem },
+  components: {
+    room, wallpaper, floor, rug: rugs, view, window: windows, art, shelf, shelf2: { extends: 'shelf' }, plant,
+    couch, sectionalCouch, longCouch, pillowLeft, pillowRight, side, table, tableTop, floorItem,
+    guestSeat1: guestSeat, ...Object.fromEntries([2, 3, 4, 5].map((i) => [`guestSeat${i}`, { extends: 'guestSeat1' }])),
+  },
 };
 
 mkdirSync(new URL('../dist/', import.meta.url), { recursive: true });
